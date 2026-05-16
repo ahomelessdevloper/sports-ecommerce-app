@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nirav Sports Shop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top-header">
+    <nav class="navbar">
+      <a class="brand" href="#">
+        <span>N</span>
+        Nirav Sports
+      </a>
+
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="Search cricket, football, shoes...">
+        <button id="searchBtn" type="button">Search</button>
+      </div>
+
+      <button class="cart-button" id="cartOpenBtn" type="button">
+        Cart
+        <span id="cartCount">0</span>
+      </button>
+
+      <button class="orders-button" id="ordersBtn" type="button">My Orders</button>
+      <button class="login-button" id="authOpenBtn" type="button">Login</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="tagline">Sports gear store</p>
+        <h1>Play harder with match-ready equipment</h1>
+        <p>Cricket, football, fitness and running products with quick delivery and simple cart checkout.</p>
+        <a class="primary-link" href="#products">Shop products</a>
+      </div>
+      <div class="hero-offer">
+        <span>Deal of the day</span>
+        <h2>Up to 35% off</h2>
+        <p>On shoes, gym gear and training essentials.</p>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <div>
+        <strong>Fast Delivery</strong>
+        <span>2-4 day shipping</span>
+      </div>
+      <div>
+        <strong>Easy Returns</strong>
+        <span>7 day replacement</span>
+      </div>
+      <div>
+        <strong>Secure Cart</strong>
+        <span>Clear price summary</span>
+      </div>
+    </section>
+
+    <section class="shop-layout" id="products">
+      <aside class="filters">
+        <h2>Categories</h2>
+        <button class="filter-btn active" type="button" data-category="all">All Products</button>
+        <button class="filter-btn" type="button" data-category="Cricket">Cricket</button>
+        <button class="filter-btn" type="button" data-category="Football">Football</button>
+        <button class="filter-btn" type="button" data-category="Fitness">Fitness</button>
+        <button class="filter-btn" type="button" data-category="Running">Running</button>
+      </aside>
+
+      <section class="products-panel">
+        <div class="section-title">
+          <div>
+            <p>Popular products</p>
+            <h2>Sports Shop</h2>
+          </div>
+          <span id="productCount">0 items</span>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+      </section>
+    </section>
+  </main>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-header">
+      <div>
+        <p>My Cart</p>
+        <h2 id="cartTitle">0 items</h2>
+      </div>
+      <button class="close-btn" id="cartCloseBtn" type="button">Close</button>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="price-box">
+      <h3>Price Details</h3>
+      <div>
+        <span>Price</span>
+        <strong id="cartSubtotal">Rs. 0</strong>
+      </div>
+      <div>
+        <span>Discount</span>
+        <strong id="cartDiscount">Rs. 0</strong>
+      </div>
+      <div>
+        <span>Delivery</span>
+        <strong id="cartDelivery">Free</strong>
+      </div>
+      <div class="total-row">
+        <span>Total Amount</span>
+        <strong id="cartTotal">Rs. 0</strong>
+      </div>
+      <button class="checkout-btn" id="checkoutBtn" type="button">Place Order</button>
+    </div>
+  </aside>
+
+  <section class="auth-modal" id="authModal" aria-hidden="true">
+    <div class="auth-box">
+      <button class="auth-close" id="authCloseBtn" type="button">Close</button>
+      <div class="auth-tabs">
+        <button class="auth-tab active" type="button" data-auth-tab="login">Login</button>
+        <button class="auth-tab" type="button" data-auth-tab="register">Register</button>
+      </div>
+
+      <form class="auth-form active" id="loginForm">
+        <h2>Login</h2>
+        <label for="loginIdentifier">Email or Mobile Number</label>
+        <input id="loginIdentifier" type="text" placeholder="email@example.com or 9876543210" required>
+
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" placeholder="Enter password" required>
+
+        <button type="submit">Login</button>
+      </form>
+
+      <form class="auth-form" id="registerForm">
+        <h2>Create Account</h2>
+        <label for="registerName">Full Name</label>
+        <input id="registerName" type="text" placeholder="Your name" required>
+
+        <label for="registerEmail">Email</label>
+        <input id="registerEmail" type="email" placeholder="email@example.com" required>
+
+        <label for="registerPhone">Mobile Number</label>
+        <input id="registerPhone" type="tel" placeholder="10 digit mobile number" maxlength="10" required>
+
+        <label for="registerPassword">Password</label>
+        <input id="registerPassword" type="password" placeholder="Minimum 6 characters" required>
+
+        <button type="submit">Register</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="orders-modal" id="ordersModal" aria-hidden="true">
+    <div class="orders-box">
+      <div class="orders-header">
+        <div>
+          <p>Your Purchases</p>
+          <h2>My Orders</h2>
+        </div>
+        <button class="auth-close" id="ordersCloseBtn" type="button">Close</button>
+      </div>
+      <div class="orders-list" id="ordersList"></div>
+    </div>
+  </section>
+
+  <div class="overlay" id="overlay"></div>
+  <div class="toast" id="toast">Added to cart</div>
+
+  <footer class="footer" id="contact">
+    <h2>Nirav Sports Shop</h2>
+    <p>Address: Main Market, Your City</p>
+    <p>Phone: +91 98765 43210 | Email: info@niravsports.com</p>
+  </footer>
+
+  <script src="index.js"></script>
+</body>
+</html>

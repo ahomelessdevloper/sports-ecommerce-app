@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nirav Sports Admin</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <main class="admin-shell">
+    <section class="login-view" id="loginView">
+      <form class="login-card" id="adminLoginForm">
+        <p>Shopkeeper Access</p>
+        <h1>Admin Login</h1>
+        <label for="adminEmail">Email</label>
+        <input id="adminEmail" type="email" placeholder="admin@niravsports.com" required>
+
+        <label for="adminPassword">Password</label>
+        <input id="adminPassword" type="password" placeholder="Enter admin password" required>
+
+        <button type="submit">Login</button>
+      </form>
+    </section>
+
+    <section class="dashboard hidden" id="dashboardView">
+      <aside class="sidebar">
+        <div class="admin-brand">
+          <span>N</span>
+          <div>
+            <strong>Nirav Sports</strong>
+            <small>Admin Panel</small>
+          </div>
+        </div>
+        <button class="side-tab active" type="button" data-panel="ordersPanel">Orders</button>
+        <button class="side-tab" type="button" data-panel="productsPanel">Products</button>
+        <button class="logout-btn" id="adminLogoutBtn" type="button">Logout</button>
+      </aside>
+
+      <section class="content">
+        <header class="content-header">
+          <div>
+            <p>Shopkeeper Controls</p>
+            <h1 id="panelTitle">Orders</h1>
+          </div>
+          <button id="refreshBtn" type="button">Refresh</button>
+        </header>
+
+        <section class="panel active" id="ordersPanel">
+          <div class="stats-grid">
+            <div>
+              <span>Total Orders</span>
+              <strong id="totalOrders">0</strong>
+            </div>
+            <div>
+              <span>Total Sales</span>
+              <strong id="totalSales">Rs. 0</strong>
+            </div>
+            <div>
+              <span>Products</span>
+              <strong id="totalProducts">0</strong>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Customer</th>
+                  <th>Mobile</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTable"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel" id="productsPanel">
+          <form class="product-form" id="productForm">
+            <h2>Add New Item</h2>
+            <div class="form-grid">
+              <label>
+                Product Name
+                <input id="productName" type="text" placeholder="Cricket Helmet" required>
+              </label>
+              <label>
+                Category
+                <input id="productCategory" type="text" placeholder="Cricket" required>
+              </label>
+              <label>
+                Discount Price
+                <input id="productPrice" type="number" min="1" placeholder="999" required>
+              </label>
+              <label>
+                MRP
+                <input id="productMrp" type="number" min="1" placeholder="1499" required>
+              </label>
+              <label>
+                Rating
+                <input id="productRating" type="number" min="1" max="5" step="0.1" value="4.2">
+              </label>
+              <label>
+                Stock
+                <input id="productStock" type="number" min="0" value="10">
+              </label>
+              <label class="wide">
+                Image URL or local path
+                <input id="productImage" type="text" placeholder="assets/football.jpg or https://..." required>
+              </label>
+              <label class="wide">
+                Description
+                <textarea id="productDescription" placeholder="Short product details" required></textarea>
+              </label>
+            </div>
+            <button type="submit">Add Product</button>
+          </form>
+
+          <div class="product-list" id="adminProducts"></div>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <div class="toast" id="adminToast">Saved</div>
+  <script src="admin.js"></script>
+</body>
+</html>

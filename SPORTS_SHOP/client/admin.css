@@ -1,0 +1,329 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  color: #17212b;
+  background: #eef2f7;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.login-view {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  background:
+    linear-gradient(rgba(14, 31, 48, 0.78), rgba(14, 31, 48, 0.82)),
+    url("assets/hero-sports.jpg");
+  background-position: center;
+  background-size: cover;
+}
+
+.login-card {
+  width: min(420px, 100%);
+  border-radius: 8px;
+  padding: 30px;
+  background: white;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
+}
+
+.login-card p,
+.content-header p {
+  color: #1677ff;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+
+.login-card h1 {
+  margin: 8px 0 22px;
+}
+
+.login-card label,
+.product-form label {
+  display: block;
+  margin-top: 14px;
+  font-weight: 800;
+}
+
+.login-card input,
+.product-form input,
+.product-form textarea,
+.status-select {
+  width: 100%;
+  margin-top: 7px;
+  border: 1px solid #d7e0ea;
+  border-radius: 5px;
+  padding: 12px;
+  outline: 0;
+}
+
+.product-form textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.login-card button,
+.product-form button,
+#refreshBtn,
+.logout-btn,
+.side-tab,
+.remove-product {
+  border: 0;
+  border-radius: 5px;
+  padding: 12px 16px;
+  font-weight: 900;
+}
+
+.login-card button,
+.product-form button,
+#refreshBtn {
+  color: #17212b;
+  background: #ffca28;
+}
+
+.login-card button,
+.product-form button {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  color: white;
+  background: #17212b;
+}
+
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.admin-brand span {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 6px;
+  color: #17212b;
+  background: #ffca28;
+  font-weight: 900;
+}
+
+.admin-brand small {
+  display: block;
+  color: #b8c4d1;
+}
+
+.side-tab {
+  color: white;
+  background: rgba(255, 255, 255, 0.08);
+  text-align: left;
+}
+
+.side-tab.active,
+.side-tab:hover {
+  color: #17212b;
+  background: #ffca28;
+}
+
+.logout-btn {
+  margin-top: auto;
+  color: white;
+  background: #d32f2f;
+}
+
+.content {
+  padding: 24px;
+}
+
+.content-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.content-header h1 {
+  font-size: 32px;
+}
+
+.panel {
+  display: none;
+}
+
+.panel.active {
+  display: block;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.stats-grid div,
+.table-wrap,
+.product-form,
+.product-card-admin {
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 10px 24px rgba(23, 33, 43, 0.08);
+}
+
+.stats-grid div {
+  padding: 18px;
+}
+
+.stats-grid span {
+  color: #607080;
+}
+
+.stats-grid strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 26px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 860px;
+}
+
+th,
+td {
+  border-bottom: 1px solid #e5ebf2;
+  padding: 14px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  color: #607080;
+  background: #f8fafc;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.product-form {
+  margin-bottom: 20px;
+  padding: 20px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.product-card-admin {
+  overflow: hidden;
+}
+
+.product-card-admin img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #edf2f7;
+}
+
+.product-card-admin div {
+  padding: 14px;
+}
+
+.product-card-admin p {
+  color: #607080;
+  margin: 6px 0;
+}
+
+.remove-product {
+  width: 100%;
+  margin-top: 10px;
+  color: white;
+  background: #d32f2f;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  border-radius: 5px;
+  padding: 12px 18px;
+  color: white;
+  background: #17212b;
+  opacity: 0;
+  transform: translate(-50%, 18px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 900px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+  }
+
+  .stats-grid,
+  .product-list,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wide {
+    grid-column: auto;
+  }
+}
